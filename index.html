@@ -3,158 +3,760 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>UN DICIEMBRE DIFERENTE</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Un diciembre diferente 🎄</title>
+
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;min-height:100vh;
- background:linear-gradient(145deg,#092d25,#18503e,#092d25);
- color:#fff8e9;font-family:Georgia,serif;text-align:center
+:root {
+    --green: #0b3025;
+    --green-light: #174b38;
+    --gold: #e8c879;
+    --cream: #fff8e9;
 }
-main{width:min(900px,94%);margin:auto;padding:40px 0;position:relative}
-.snow{
- position:fixed;inset:0;pointer-events:none;
- background-image:radial-gradient(white 1.5px,transparent 2px),
- radial-gradient(white 1px,transparent 2px);
- background-size:100px 100px,150px 150px;
- animation:snow 12s linear infinite;opacity:.5
+
+* {
+    box-sizing: border-box;
 }
-@keyframes snow{to{background-position:100px 400px,-100px 300px}}
-.gold{color:#e8c77b}
-h1{font-size:clamp(38px,8vw,65px);font-weight:normal;margin:15px}
-.subtitle{font:15px/1.7 Arial;max-width:500px;margin:20px auto 30px;color:#eee5d6}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.day{
- min-height:110px;border:1px solid #d8b66c;border-radius:15px;
- background:#ffffff12;color:white;cursor:pointer;font-family:Georgia;
- display:flex;flex-direction:column;justify-content:center;align-items:center;gap:7px;
- transition:.25s
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Georgia, serif;
+    color: var(--cream);
+    background:
+        radial-gradient(ellipse at top, #24543b 0%, transparent 55%),
+        linear-gradient(145deg, #061d17, #103b2c 55%, #071d17);
+    overflow-x: hidden;
 }
-.day:disabled{opacity:.45;cursor:not-allowed}
-.day:not(:disabled):hover{background:#e8c77b33;transform:translateY(-3px)}
-.number{font-size:32px;color:#e8c77b}
-.day small{font:10px Arial;letter-spacing:1px}
-.special{background:#9e344066;border:2px solid #e8c77b}
-footer{margin-top:30px;font:13px/1.8 Arial;color:#ddd}
-.modal{
- display:none;position:fixed;inset:0;background:#000b;z-index:5;
- align-items:center;justify-content:center;padding:18px
+
+header {
+    text-align: center;
+    padding: 55px 20px 25px;
+    animation: appear 1.2s ease both;
 }
-.modal.show{display:flex}
-.letter{
- background:#fff8e9;color:#26382f;padding:30px 25px;
- border-radius:20px;width:min(450px,100%);
- animation:appear .3s ease
+
+h1 {
+    color: var(--gold);
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+    text-shadow: 0 0 25px #e8c87955;
 }
-@keyframes appear{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
-.letter h2{color:#174534;font-size:29px;font-weight:normal}
-.letter p{font:16px/1.8 Arial;white-space:pre-line}
-.close{background:#174534;color:white;border:0;border-radius:30px;padding:12px 25px;cursor:pointer}
-@media(max-width:550px){
- .grid{grid-template-columns:repeat(3,1fr);gap:9px}
- .day{min-height:100px}
+
+.subtitle {
+    font-size: 1.05rem;
+    color: #f5e8c7;
+    letter-spacing: 1px;
+}
+
+.decoration {
+    color: var(--gold);
+    font-size: 1.4rem;
+    margin-top: 15px;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px;
+}
+
+.control-button {
+    background: #e8c879;
+    color: #173326;
+    border: none;
+    border-radius: 30px;
+    padding: 11px 20px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: bold;
+}
+
+.control-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 20px #e8c87955;
+}
+
+.calendar {
+    width: min(950px, 92%);
+    margin: 35px auto 70px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 17px;
+}
+
+.day {
+    position: relative;
+    min-height: 125px;
+    border: 1px solid #d8bd77;
+    border-radius: 15px;
+    background: linear-gradient(145deg, #174b38, #0b3025);
+    color: var(--gold);
+    font-family: Georgia, serif;
+    font-size: 2rem;
+    cursor: pointer;
+    overflow: hidden;
+    box-shadow: 0 5px 15px #0003;
+    transition: transform 0.3s, box-shadow 0.3s;
+    animation: cardAppear 0.7s ease both;
+}
+
+.day:nth-child(4n+1) { animation-delay: 0.05s; }
+.day:nth-child(4n+2) { animation-delay: 0.12s; }
+.day:nth-child(4n+3) { animation-delay: 0.19s; }
+.day:nth-child(4n+4) { animation-delay: 0.26s; }
+
+.day:not(:disabled):hover {
+    transform: translateY(-7px) scale(1.035);
+    box-shadow: 0 10px 25px #e8c87933;
+}
+
+.day::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        115deg,
+        transparent 30%,
+        #ffffff16 50%,
+        transparent 70%
+    );
+    transform: translateX(-120%);
+    transition: transform 0.7s;
+}
+
+.day:not(:disabled):hover::after {
+    transform: translateX(120%);
+}
+
+.day:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+    filter: grayscale(0.35);
+}
+
+.day .number {
+    display: block;
+    font-size: 2.2rem;
+    margin-bottom: 7px;
+}
+
+.day .status {
+    display: block;
+    font-size: 0.8rem;
+    color: #f5e8c7;
+}
+
+.day.opened {
+    background: linear-gradient(145deg, #725d31, #45391e);
+    border-color: #f5d994;
+}
+
+.day.opened .status {
+    color: #f9e6ac;
+}
+
+footer {
+    text-align: center;
+    color: #e8c879;
+    padding: 0 20px 35px;
+    font-size: 0.9rem;
+}
+
+/* Ventana de los mensajes */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    background: #000a;
+    justify-content: center;
+    align-items: center;
+    padding: 18px;
+    backdrop-filter: blur(5px);
+}
+
+.modal.show {
+    display: flex;
+    animation: fadeIn 0.3s ease;
+}
+
+.letter {
+    width: min(520px, 100%);
+    max-height: 85vh;
+    overflow-y: auto;
+    position: relative;
+    background: linear-gradient(145deg, #fff8e9, #f3e5c7);
+    color: #244333;
+    padding: 35px 28px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 15px 60px #0007;
+    animation: letterAppear 0.45s ease;
+}
+
+.letter h2 {
+    color: #a17b32;
+    font-size: 1.8rem;
+    margin-top: 0;
+}
+
+.letter p {
+    white-space: pre-line;
+    line-height: 1.8;
+    font-size: 1.05rem;
+}
+
+.close {
+    background: #174b38;
+    color: white;
+    border: none;
+    padding: 11px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: 0.2s;
+}
+
+.close:hover {
+    background: #28694e;
+    transform: scale(1.04);
+}
+
+/* Nieve */
+
+.snowflake {
+    position: fixed;
+    top: -20px;
+    z-index: 10;
+    color: white;
+    pointer-events: none;
+    opacity: 0.75;
+    animation: snowfall linear infinite;
+    text-shadow: 0 0 8px white;
+}
+
+@keyframes snowfall {
+    to {
+        transform: translateY(110vh) translateX(35px) rotate(360deg);
+    }
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cardAppear {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes letterAppear {
+    from { opacity: 0; transform: translateY(25px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 600px) {
+    .calendar {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 11px;
+    }
+
+    .day {
+        min-height: 105px;
+        font-size: 1.6rem;
+    }
+
+    .day .number {
+        font-size: 1.8rem;
+    }
+
+    .letter {
+        padding: 28px 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
 }
 </style>
 </head>
-<body>
-<div class="snow"></div>
-<main>
-<div class="gold">✦ DICIEMBRE 2026 ✦</div>
-<h1>Un diciembre<br>diferente 🤗</h1>
-<p class="subtitle">24 días, 24 pequeños detalles. Cada día esconde una sorpresa preparada especialmente para ti. 🎄</p>
-<div class="gold">❄ ✦ ❄ ✦ ❄</div>
-<p class="subtitle" id="notice">Una ventanita nueva cada día... ❤️</p>
-<section class="grid" id="calendar"></section>
-<footer>Hecho con mucho cariño ❤️<br>Un pequeño detalle para alguien especial.</footer>
-</main>
 
-<div class="modal" id="modal" role="dialog" aria-modal="true">
-<div class="letter">
-<div class="gold" id="modalDay"></div>
-<h2 id="modalTitle"></h2>
-<p id="modalMessage"></p>
-<button class="close" onclick="closeModal()">Cerrar ❤️</button>
+<body>
+
+<header>
+    <h1>UN DICIEMBRE DIFERENTE</h1>
+    <div class="subtitle">24 días, 24 pequeñas sorpresas...</div>
+    <div class="decoration">✦ ❄ ✦</div>
+</header>
+
+<div class="controls">
+    <button class="control-button" id="musicButton">
+        ♫ Activar música
+    </button>
+
+    <button class="control-button" id="adminButton">
+        🔐 Modo administrador
+    </button>
 </div>
+
+<main class="calendar" id="calendar"></main>
+
+<footer>
+    Hecho con mucho cariño ❤️
+</footer>
+
+<!-- Ventana de mensajes -->
+
+<div class="modal" id="modal">
+    <div class="letter">
+        <h2 id="modalTitle"></h2>
+        <p id="modalMessage"></p>
+        <button class="close" id="closeButton">Cerrar ❤️</button>
+    </div>
 </div>
 
 <script>
+
+/* ============================
+   LOS 24 MENSAJES
+============================ */
+
 const surprises = [
-["Holaaaaaa empieza diciembreeeee","Bueno queria hacerte este regalito de navidad cada día sera un mensaje diferente espero que te guste."],
-["Espero que hoy tengas un día genial. Y si no lo tienes, pues aquí tienes una pequeña razón más para sonreír jajaja."],
-["Algo que me gusta","La verdad es que me gusta bastante hablar contigo. Aunque sean conversaciones de cualquier tontería, siempre acabo pasando un buen rato."],
-["Un deseo para hoy","Espero que hoy te salga todo bien y que tengas muchos motivos para estar feliz. Te mereces cosas buenas."],
-["Tu forma de ser","Una de las cosas que más me gustan de ti es tu forma de ser. Tienes algo que hace que hablar contigo sea diferente."],
-["Un pequeño recuerdo","Puede que para ti sean conversaciones normales, pero yo a veces me acuerdo de algunas cosas que hemos hablado y me hacen sonreír."],
-["Una canción 🎶","Hoy no te voy a escribir mucho. Simplemente quiero dejarte esta canción porque creo que merece la pena que la escuches. ❤️ [AÑADIR CANCIÓN]"],
-["Una pequeña indirecta 👀","No sé si te lo he dicho alguna vez, pero tienes una facilidad bastante grande para alegrarme el día sin hacer prácticamente nada jajaja."],
-["Un plan pendiente","Tenemos que hacer algún plan juntos algún día, que siempre está bien salir de la rutina y pasar un rato diferente."],
-["Una invitación ❤️","Por cierto, tengo una propuesta para ti: ¿te apetecería que algún día fuéramos a comer juntos? Creo que estaría bastante bien jajaja."],
-["Algo que pienso","Me parece curioso cómo algunas personas, sin hacer nada especial, terminan convirtiéndose en alguien con quien te encanta hablar."],
-["Un cumplido","Por si no te lo dicen mucho, eres una persona increíble y espero que nunca dejes de ser como eres."],
-["Mitad de diciembre 🎄","Ya llevamos medio calendario jajaja. Espero que te esté gustando y que al menos algún día haya conseguido sacarte una sonrisa."],
-["Un recuerdo especial 📸","Quería guardar aquí una foto o un recuerdo que me gusta especialmente. Porque hay momentos que merece la pena conservar. ❤️ [AÑADIR FOTO O RECUERDO]"],
-["Gracias por todo","Gracias por cada conversación, cada risa y cada momento. Puede que parezcan pequeñas cosas, pero yo las valoro bastante."],
-["Una casualidad","A veces conoces a alguien sin esperarlo y, poco a poco, esa persona empieza a ocupar un lugar especial en tus días."],
-["Algo sincero","No sé si te das cuenta, pero disfruto muchísimo hablando contigo. Y sinceramente, espero que sigamos teniendo muchas conversaciones más."],
-["Tu sonrisa","Espero que nunca te falten motivos para sonreír. Y si algún día puedo ser uno de ellos, pues mejor todavía jajaja."],
-["Un deseo especial","Si pudiera pedirte algo para estas Navidades, sería que sigas siendo tú misma y que te pasen muchísimas cosas buenas."],
-["Un poquito de valentía","A veces hay cosas que uno piensa y que no siempre se atreve a decir. Supongo que poco a poco hay que aprender a ser más sincero."],
-["Ya queda poquito","Qué rápido se está pasando diciembre. Me hace ilusión que hayas llegado hasta aquí y que estés descubriendo cada sorpresa."],
-["Algo que quería decirte","Me alegro bastante de haberte conocido. No sé cómo serán las cosas más adelante, pero me gusta que formes parte de mis días."],
-["Mañana ❤️","Mañana llega el último día del calendario y tengo algo que llevo un tiempo queriendo decirte. Espero que te guste y, sobre todo, que lo recibas con una sonrisa."],
-["Mi mensaje final ❤️","Bueno, pues ha llegado el último día jajaja. Quería aprovechar este pequeño calendario para decirte algo que quizá ya sospeches: me gustas. Me gusta tu forma de ser, hablar contigo y todos esos pequeños momentos que compartimos. No sé si tú sientes lo mismo y tampoco quiero que esto cambie nada entre nosotros ni que te sientas presionada. Simplemente quería ser sincero contigo y que lo supieras. Pase lo que pase, me alegro muchísimo de haberte conocido. ❤️"]
+
+    [
+        "¡Empieza diciembreeeee!\n\nBueno queria hacerte este regalito de navidad cada día sera un mensaje diferente espero que te guste."
+    ],
+
+    [
+        "Me divierto mucho contigo en clase, siempre nos estamos riendo y haciendo tonterias."
+    ],
+
+    [
+        "Espero que hoy hayas tenido un buen día y que estés sonriendo mucho. Que disfrutes mucho de lo que queda de día."
+    ],
+
+    [
+        "Hoy toca recordarte que eres una persona muy divertida y que siempre consigues sacarme alguna que otra risa."
+    ],
+
+    [
+        "Queria decirte que eres una persona muy especial para mi y que me alegro muchisimo de haberte conocido."
+    ],
+
+    [
+        "Mañana va a ser un dia lleno de sorpresas. Espero que te guste lo que tengo preparado y que nunca pierdas esa forma tan bonita que tienes de ser."
+    ],
+
+    [
+        "Bueno, hoy quería decirte algo que llevo bastante tiempo queriendo contarte. La verdad es que me gustas, y no es de hace dos días, llevo sintiendo esto desde hace tiempo. Me encanta pasar tiempo contigo, reírme contigo y compartir momentos juntos. Me encanta ser tu amigo y no cambiaría eso por nada, pero me he dado cuenta de que siento algo más por ti que una simple amistad. Me gustaría saber si tú también estarías dispuesta a probar algo más conmigo y ver qué puede pasar. ❤️\n\nDespués de contarte esto, quiero que sepas que puedes seguir descubriendo las cosas bonitas que tengo preparadas para ti si te apetece. Si no sientes lo mismo o prefieres que nos quedemos como amigos, no pasa absolutamente nada, de verdad. No tienes que seguir abriéndolo si no te apetece. Y quiero que tengas claro que, sea cual sea tu decisión, nuestra amistad no va a cambiar. ❤️"
+    ],
+
+    [
+        "Después de lo que te dije ayer, quería que supieras que lo decía de verdad. Me gustas muchísimo y hay muchas cosas de ti que me encantan. Me encanta tu forma de ser, lo fácil que es reírme contigo y cómo consigues hacer que un día normal sea mucho mejor. Y sobre todo, me encanta que seas tú."
+    ],
+
+    [
+        "Otra de las cosas que me encantan de ti es tu sonrisa. No sé si te das cuenta, pero tienes una forma de sonreír que alegra muchísimo y que hace que sea imposible no acabar sonriendo también."
+    ],
+
+    [
+        "¿Sabes otra cosa que me gusta mucho de ti? Que puedo ser yo mismo cuando estoy contigo, hablar de cualquier tontería y reírme sin tener que pensar demasiado. Me encanta esa confianza que tenemos."
+    ],
+
+    [
+        "Una de las cosas que más me gustan de ti es tu pelo. Me encanta cómo lo llevas y lo bonito que te queda, aunque seguramente tú no le des tanta importancia."
+    ],
+
+    [
+        "Otra cosa que me encanta de ti son tus ojos. Simplemente me encantan y me parecen preciosos."
+    ],
+
+    [
+        "Me encanta cuando me cuentas cómo ha ido tu día, las cosas que te han pasado y cualquier tontería que quieras contarme. Me gusta mucho escucharte y que tengas esa confianza conmigo para contarme tus cosas."
+    ],
+
+    [
+        "Se me ha ocurrido una cosita. ¿Y si hacemos eso de darnos algo nuestro para que cada uno tenga una cosa del otro? Por ejemplo, tú me das una goma de pelo tuya y yo te doy algo mío. No sé, me parece un detalle bastante bonito y me haría ilusión tener algo tuyo."
+    ],
+
+    [
+        "Tengo otra idea. ¿Qué te parecería que cada uno pusiera los ojos del otro de fondo de pantalla? Tú los míos y yo los tuyos. No sé, me parece un detalle bastante bonito y diferente."
+    ],
+
+    [
+        "Se me ha ocurrido otra cosita. ¿Qué te parecería que nos pusiéramos una foto de perfil compartida en TikTok? En plan, una imagen que tenga dos partes y cada uno tenga una. Creo que quedaría bastante guay."
+    ],
+
+    [
+        "Quería decirte que me encanta cómo, sin hacer nada especial, consigues alegrarme el día. A veces basta con hablar un ratito contigo para que todo sea un poquito mejor."
+    ],
+
+    [
+        "¿Qué te parece si empezamos a salir a la calle juntos más a menudo? Me gustaría que quedáramos más a menudo, dar una vuelta, hacer algún plan y pasar más tiempo juntos fuera de clase. Creo que estaría muy guay."
+    ],
+
+    [
+        "Otra cosa que tenemos pendiente es hacernos muchas más fotos juntos. Tenemos que tener más recuerdos de los momentos que compartimos y así poder guardarlos."
+    ],
+
+    [
+        "Me gustaría que algún día hiciéramos un plan diferente, algo que no hayamos hecho antes. Seguro que acabaríamos pasándolo genial y sería otro recuerdo bonito para guardar."
+    ],
+
+    [
+        "Quería darte las gracias por todos los momentos que hemos compartido. Puede que para ti sean cosas normales, pero yo les tengo muchísimo cariño y me alegro de poder vivirlos contigo."
+    ],
+
+    [
+        "Espero que sepas lo importante que eres para mí. Me encanta tenerte en mi vida y ojalá podamos seguir compartiendo muchísimos momentos, risas y recuerdos juntos."
+    ],
+
+    [
+        "Ya casi se acaba este calendario y quería decirte que me ha hecho mucha ilusión preparar cada uno de estos mensajitos para ti. Espero que te haya gustado y que hayas disfrutado descubriendo cada sorpresa. Pero bueno... mañana todavía te espera una última sorpresa, y espero que te guste mucho. ❤️"
+    ],
+
+    [
+        "Bueno, hemos llegado al final de este calendario. Espero que te haya gustado y que hayas disfrutado de cada sorpresa. Y para terminar, me gustaría invitarte a comer o a cenar algún día, los dos juntos, para pasar un rato diferente y estar un poquito más de tiempo juntos. Así que bueno... ¿te apetece? ❤️"
+    ]
+
 ];
 
-const calendar=document.getElementById("calendar");
-const modal=document.getElementById("modal");
-const year=2026;
-const today=new Date();
 
-const password="NAVIDAD2026";
-const admin=prompt("Introduce la contraseña de administrador:");
-const previewMode=admin===password;
+/* ============================
+   CALENDARIO Y DESBLOQUEOS
+============================ */
 
-if(previewMode){
- document.getElementById("notice").textContent="🎄 MODO DE PRUEBA ACTIVADO 🎄";
+const calendar = document.getElementById("calendar");
+const modal = document.getElementById("modal");
+const modalTitle = document.getElementById("modalTitle");
+const modalMessage = document.getElementById("modalMessage");
+
+let previewMode = false;
+
+function isUnlocked(day) {
+
+    if (previewMode) return true;
+
+    const now = new Date();
+
+    // Antes de diciembre de 2026: días cerrados.
+    // Durante diciembre: se abre cada día correspondiente.
+    // A partir de enero de 2027: todos quedan abiertos.
+
+    return (
+        now.getFullYear() > 2026 ||
+        (
+            now.getFullYear() === 2026 &&
+            now.getMonth() === 11 &&
+            now.getDate() >= day
+        )
+    );
 }
 
-surprises.forEach((item,index)=>{
- const day=index+1;
- const unlocked=
- today.getFullYear()>year ||
- (today.getFullYear()===year &&
- today.getMonth()===11 &&
- today.getDate()>=day);
+function createCalendar() {
 
- const button=document.createElement("button");
- button.className="day"+(day===24?" special":"");
- const canOpen=unlocked||previewMode;
- button.disabled=!canOpen;
+    calendar.innerHTML = "";
 
- button.innerHTML=
- `<span class="number">${day}</span>
- <span>${canOpen?"✉":"🔒"}</span>
- <small>${canOpen?"ABRIR":"CERRADO"}</small>`;
+    surprises.forEach((surprise, index) => {
 
- button.addEventListener("click",()=>{
-  document.getElementById("modalDay").textContent="DÍA "+day+" · DICIEMBRE";
-  document.getElementById("modalTitle").textContent=item[0];
-  document.getElementById("modalMessage").textContent=item[1];
-  modal.classList.add("show");
- });
+        const day = index + 1;
+        const unlocked = isUnlocked(day);
 
- calendar.appendChild(button);
+        const button = document.createElement("button");
+        button.className = "day";
+
+        if (unlocked) {
+            button.classList.add("opened");
+        }
+
+        button.disabled = !unlocked;
+
+        button.innerHTML = `
+            <span class="number">${day}</span>
+            <span class="status">
+                ${unlocked ? "✦ Abrir sorpresa ✦" : "🔒 Cerrado"}
+            </span>
+        `;
+
+        button.addEventListener("click", () => {
+            if (isUnlocked(day)) {
+                openDay(day);
+            }
+        });
+
+        calendar.appendChild(button);
+    });
+}
+
+function openDay(day) {
+
+    modalTitle.textContent = `Día ${day}`;
+    modalMessage.textContent = surprises[day - 1][0];
+
+    modal.classList.add("show");
+}
+
+function closeModal() {
+    modal.classList.remove("show");
+}
+
+document.getElementById("closeButton")
+    .addEventListener("click", closeModal);
+
+modal.addEventListener("click", (event) => {
+    if (event.target === modal) {
+        closeModal();
+    }
 });
 
-function closeModal(){modal.classList.remove("show")}
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+        closeModal();
+    }
+});
 
-modal.addEventListener("click",e=>{
- if(e.target===modal)closeModal();
+
+/* ============================
+   MODO ADMINISTRADOR
+============================ */
+
+document.getElementById("adminButton")
+    .addEventListener("click", () => {
+
+        if (!previewMode) {
+
+            const password = prompt(
+                "Introduce la contraseña de administrador:"
+            );
+
+            if (password === "NAVIDAD2026") {
+
+                previewMode = true;
+                createCalendar();
+
+                alert("¡Modo administrador activado! 🎄");
+
+                document.getElementById("adminButton")
+                    .textContent = "🔓 Salir del modo prueba";
+
+            } else if (password !== null) {
+
+                alert("Contraseña incorrecta.");
+
+            }
+
+        } else {
+
+            previewMode = false;
+            createCalendar();
+
+            document.getElementById("adminButton")
+                .textContent = "🔐 Modo administrador";
+        }
+    });
+
+
+/* ============================
+   NIEVE ANIMADA
+============================ */
+
+function createSnow() {
+
+    const snow = document.createElement("div");
+    snow.className = "snowflake";
+    snow.textContent = Math.random() > 0.5 ? "❄" : "·";
+
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.fontSize = (8 + Math.random() * 14) + "px";
+    snow.style.animationDuration = (7 + Math.random() * 10) + "s";
+    snow.style.opacity = 0.3 + Math.random() * 0.6;
+
+    document.body.appendChild(snow);
+
+    setTimeout(() => snow.remove(), 18000);
+}
+
+setInterval(createSnow, 350);
+
+
+/* ============================
+   MÚSICA NAVIDEÑA ORIGINAL
+============================ */
+
+let audioContext = null;
+let masterGain = null;
+let musicTimer = null;
+let musicPlaying = false;
+
+const musicButton = document.getElementById("musicButton");
+
+// Melodía suave de campanitas.
+// Es una composición original generada con Web Audio.
+
+const melody = [
+    392, 523, 587, 659,
+    587, 523, 440, 392,
+    349, 440, 523, 587,
+    523, 440, 392, 330
+];
+
+function playBell(frequency, startTime, duration = 0.65) {
+
+    const oscillator = audioContext.createOscillator();
+    const volume = audioContext.createGain();
+
+    oscillator.type = "sine";
+    oscillator.frequency.value = frequency;
+
+    volume.gain.setValueAtTime(0.0001, startTime);
+    volume.gain.exponentialRampToValueAtTime(
+        0.10,
+        startTime + 0.04
+    );
+    volume.gain.exponentialRampToValueAtTime(
+        0.0001,
+        startTime + duration
+    );
+
+    oscillator.connect(volume);
+    volume.connect(masterGain);
+
+    oscillator.start(startTime);
+    oscillator.stop(startTime + duration + 0.05);
+}
+
+function playPad(frequencies, startTime, duration = 3.2) {
+
+    frequencies.forEach(frequency => {
+
+        const oscillator = audioContext.createOscillator();
+        const volume = audioContext.createGain();
+
+        oscillator.type = "triangle";
+        oscillator.frequency.value = frequency;
+
+        volume.gain.setValueAtTime(0.0001, startTime);
+        volume.gain.linearRampToValueAtTime(
+            0.018,
+            startTime + 0.7
+        );
+        volume.gain.setValueAtTime(
+            0.018,
+            startTime + duration - 0.6
+        );
+        volume.gain.linearRampToValueAtTime(
+            0.0001,
+            startTime + duration
+        );
+
+        oscillator.connect(volume);
+        volume.connect(masterGain);
+
+        oscillator.start(startTime);
+        oscillator.stop(startTime + duration + 0.05);
+    });
+}
+
+function playPhrase() {
+
+    if (!audioContext || !musicPlaying) return;
+
+    const start = audioContext.currentTime + 0.1;
+    const step = 0.46;
+
+    melody.forEach((note, index) => {
+        playBell(note, start + index * step, 0.75);
+    });
+
+    playPad([261.63, 329.63, 392], start, 3.5);
+    playPad([349.23, 440, 523.25], start + 3.65, 3.5);
+    playPad([392, 493.88, 587.33], start + 7.3, 3.5);
+    playPad([261.63, 329.63, 392], start + 10.95, 3.5);
+}
+
+async function startMusic() {
+
+    const AudioContextClass =
+        window.AudioContext || window.webkitAudioContext;
+
+    if (!AudioContextClass) {
+        alert("Tu navegador no permite reproducir esta música.");
+        return;
+    }
+
+    audioContext = new AudioContextClass();
+
+    if (audioContext.state === "suspended") {
+        await audioContext.resume();
+    }
+
+    masterGain = audioContext.createGain();
+    masterGain.gain.value = 0.7;
+    masterGain.connect(audioContext.destination);
+
+    musicPlaying = true;
+
+    playPhrase();
+
+    // Repetir la melodía suavemente.
+    musicTimer = setInterval(playPhrase, 14700);
+
+    musicButton.textContent = "♫ Pausar música";
+}
+
+async function stopMusic() {
+
+    musicPlaying = false;
+
+    clearInterval(musicTimer);
+    musicTimer = null;
+
+    if (audioContext) {
+        await audioContext.close();
+        audioContext = null;
+        masterGain = null;
+    }
+
+    musicButton.textContent = "♫ Activar música";
+}
+
+musicButton.addEventListener("click", async () => {
+
+    if (!musicPlaying) {
+        try {
+            await startMusic();
+        } catch (error) {
+            musicPlaying = false;
+            musicButton.textContent = "♫ Activar música";
+            alert("No se ha podido iniciar la música. Inténtalo otra vez.");
+        }
+    } else {
+        await stopMusic();
+    }
 });
-document.addEventListener("keydown",e=>{
- if(e.key==="Escape")closeModal();
-});
+
+
+/* ============================
+   INICIAR PÁGINA
+============================ */
+
+createCalendar();
+
 </script>
+
 </body>
 </html>
