@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -6,28 +7,54 @@
 <title>UN DICIEMBRE DIFERENTE</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:linear-gradient(145deg,#092d25,#18503e,#092d25);color:#fff8e9;font-family:Georgia,serif;text-align:center}
+body{
+ margin:0;min-height:100vh;
+ background:linear-gradient(145deg,#092d25,#18503e,#092d25);
+ color:#fff8e9;font-family:Georgia,serif;text-align:center
+}
 main{width:min(900px,94%);margin:auto;padding:40px 0;position:relative}
-.snow{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(white 1.5px,transparent 2px),radial-gradient(white 1px,transparent 2px);background-size:100px 100px,150px 150px;animation:snow 12s linear infinite;opacity:.5}
+.snow{
+ position:fixed;inset:0;pointer-events:none;
+ background-image:radial-gradient(white 1.5px,transparent 2px),
+ radial-gradient(white 1px,transparent 2px);
+ background-size:100px 100px,150px 150px;
+ animation:snow 12s linear infinite;opacity:.5
+}
 @keyframes snow{to{background-position:100px 400px,-100px 300px}}
 .gold{color:#e8c77b}
 h1{font-size:clamp(38px,8vw,65px);font-weight:normal;margin:15px}
 .subtitle{font:15px/1.7 Arial;max-width:500px;margin:20px auto 30px;color:#eee5d6}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.day{min-height:110px;border:1px solid #d8b66c;border-radius:15px;background:#ffffff12;color:white;cursor:pointer;font-family:Georgia;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:7px}
+.day{
+ min-height:110px;border:1px solid #d8b66c;border-radius:15px;
+ background:#ffffff12;color:white;cursor:pointer;font-family:Georgia;
+ display:flex;flex-direction:column;justify-content:center;align-items:center;gap:7px;
+ transition:.25s
+}
 .day:disabled{opacity:.45;cursor:not-allowed}
 .day:not(:disabled):hover{background:#e8c77b33;transform:translateY(-3px)}
 .number{font-size:32px;color:#e8c77b}
 .day small{font:10px Arial;letter-spacing:1px}
 .special{background:#9e344066;border:2px solid #e8c77b}
 footer{margin-top:30px;font:13px/1.8 Arial;color:#ddd}
-.modal{display:none;position:fixed;inset:0;background:#000b;z-index:5;align-items:center;justify-content:center;padding:18px}
+.modal{
+ display:none;position:fixed;inset:0;background:#000b;z-index:5;
+ align-items:center;justify-content:center;padding:18px
+}
 .modal.show{display:flex}
-.letter{background:#fff8e9;color:#26382f;padding:30px 25px;border-radius:20px;width:min(450px,100%)}
+.letter{
+ background:#fff8e9;color:#26382f;padding:30px 25px;
+ border-radius:20px;width:min(450px,100%);
+ animation:appear .3s ease
+}
+@keyframes appear{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
 .letter h2{color:#174534;font-size:29px;font-weight:normal}
 .letter p{font:16px/1.8 Arial;white-space:pre-line}
 .close{background:#174534;color:white;border:0;border-radius:30px;padding:12px 25px;cursor:pointer}
-@media(max-width:550px){.grid{grid-template-columns:repeat(3,1fr);gap:9px}.day{min-height:100px}}
+@media(max-width:550px){
+ .grid{grid-template-columns:repeat(3,1fr);gap:9px}
+ .day{min-height:100px}
+}
 </style>
 </head>
 <body>
@@ -41,6 +68,7 @@ footer{margin-top:30px;font:13px/1.8 Arial;color:#ddd}
 <section class="grid" id="calendar"></section>
 <footer>Hecho con mucho cariño ❤️<br>Un pequeño detalle para alguien especial.</footer>
 </main>
+
 <div class="modal" id="modal" role="dialog" aria-modal="true">
 <div class="letter">
 <div class="gold" id="modalDay"></div>
@@ -49,135 +77,83 @@ footer{margin-top:30px;font:13px/1.8 Arial;color:#ddd}
 <button class="close" onclick="closeModal()">Cerrar ❤️</button>
 </div>
 </div>
+
 <script>
-// CAMBIA AQUÍ LOS MENSAJES
-
 const surprises = [
-["Empezamos diciembre 🎄",
-"Bueno, pues ya estamos en diciembre jajaja. Quería hacerte este pequeño calendario para que cada día tengas una sorpresa. Espero que te guste y que te saque alguna sonrisa."],
-
-["Un pequeño recordatorio",
-"Espero que hoy tengas un día genial. Y si no lo tienes, pues aquí tienes una pequeña razón más para sonreír jajaja."],
-
-["Algo que me gusta",
-"La verdad es que me gusta bastante hablar contigo. Aunque sean conversaciones de cualquier tontería, siempre acabo pasando un buen rato."],
-
-["Un deseo para hoy",
-"Espero que hoy te salga todo bien y que tengas muchos motivos para estar feliz. Te mereces cosas buenas."],
-
-["Tu forma de ser",
-"Una de las cosas que más me gustan de ti es tu forma de ser. Tienes algo que hace que hablar contigo sea diferente."],
-
-["Un pequeño recuerdo",
-"Puede que para ti sean conversaciones normales, pero yo a veces me acuerdo de algunas cosas que hemos hablado y me hacen sonreír."],
-
-["Una canción 🎶",
-"Hoy no te voy a escribir mucho. Simplemente quiero dejarte esta canción porque creo que merece la pena que la escuches. ❤️ [AÑADIR CANCIÓN]"],
-
-["Una pequeña indirecta 👀",
-"No sé si te lo he dicho alguna vez, pero tienes una facilidad bastante grande para alegrarme el día sin hacer prácticamente nada jajaja."],
-
-["Un plan pendiente",
-"Tenemos que hacer algún plan juntos algún día, que siempre está bien salir de la rutina y pasar un rato diferente."],
-
-["Una invitación ❤️",
-"Por cierto, tengo una propuesta para ti: ¿te apetecería que algún día fuéramos a comer juntos? Creo que estaría bastante bien jajaja."],
-
-["Algo que pienso",
-"Me parece curioso cómo algunas personas, sin hacer nada especial, terminan convirtiéndose en alguien con quien te encanta hablar."],
-
-["Un cumplido",
-"Por si no te lo dicen mucho, eres una persona increíble y espero que nunca dejes de ser como eres."],
-
-["Mitad de diciembre 🎄",
-Ya llevamos medio calendario jajaja. Espero que te esté gustando y que al menos algún día haya conseguido sacarte una sonrisa."],
-
-["Un recuerdo especial 📸",
-"Quería guardar aquí una foto o un recuerdo que me gusta especialmente. Porque hay momentos que merece la pena conservar. ❤️ [AÑADIR FOTO O RECUERDO]"],
-
-["Gracias por todo",
-"Gracias por cada conversación, cada risa y cada momento. Puede que parezcan pequeñas cosas, pero yo las valoro bastante."],
-
-["Una casualidad",
-"A veces conoces a alguien sin esperarlo y, poco a poco, esa persona empieza a ocupar un lugar especial en tus días."],
-
-["Algo sincero",
-"No sé si te das cuenta, pero disfruto muchísimo hablando contigo. Y sinceramente, espero que sigamos teniendo muchas conversaciones más."],
-
-["Tu sonrisa",
-"Espero que nunca te falten motivos para sonreír. Y si algún día puedo ser uno de ellos, pues mejor todavía jajaja."],
-
-["Un deseo especial",
-"Si pudiera pedirte algo para estas Navidades, sería que sigas siendo tú misma y que te pasen muchísimas cosas buenas."],
-
-["Un poquito de valentía",
-"A veces hay cosas que uno piensa y que no siempre se atreve a decir. Supongo que poco a poco hay que aprender a ser más sincero."],
-
-["Ya queda poquito",
-"Qué rápido se está pasando diciembre. Me hace ilusión que hayas llegado hasta aquí y que estés descubriendo cada sorpresa."],
-
-["Algo que quería decirte",
-"Me alegro bastante de haberte conocido. No sé cómo serán las cosas más adelante, pero me gusta que formes parte de mis días."],
-
-["Mañana ❤️",
-"Mañana llega el último día del calendario y tengo algo que llevo un tiempo queriendo decirte. Espero que te guste y, sobre todo, que lo recibas con una sonrisa."],
-
-["Mi mensaje final ❤️",
-"Bueno, pues ha llegado el último día jajaja. Quería aprovechar este pequeño calendario para decirte algo que quizá ya sospeches: me gustas. Me gusta tu forma de ser, hablar contigo y todos esos pequeños momentos que compartimos. No sé si tú sientes lo mismo y tampoco quiero que esto cambie nada entre nosotros ni que te sientas presionada. Simplemente quería ser sincero contigo y que lo supieras. Pase lo que pase, me alegro muchísimo de haberte conocido. ❤️"]
+["Empezamos diciembre 🎄","Bueno, pues ya estamos en diciembre jajaja. Quería hacerte este pequeño calendario para que cada día tengas una sorpresa. Espero que te guste y que te saque alguna sonrisa."],
+["Un pequeño recordatorio","Espero que hoy tengas un día genial. Y si no lo tienes, pues aquí tienes una pequeña razón más para sonreír jajaja."],
+["Algo que me gusta","La verdad es que me gusta bastante hablar contigo. Aunque sean conversaciones de cualquier tontería, siempre acabo pasando un buen rato."],
+["Un deseo para hoy","Espero que hoy te salga todo bien y que tengas muchos motivos para estar feliz. Te mereces cosas buenas."],
+["Tu forma de ser","Una de las cosas que más me gustan de ti es tu forma de ser. Tienes algo que hace que hablar contigo sea diferente."],
+["Un pequeño recuerdo","Puede que para ti sean conversaciones normales, pero yo a veces me acuerdo de algunas cosas que hemos hablado y me hacen sonreír."],
+["Una canción 🎶","Hoy no te voy a escribir mucho. Simplemente quiero dejarte esta canción porque creo que merece la pena que la escuches. ❤️ [AÑADIR CANCIÓN]"],
+["Una pequeña indirecta 👀","No sé si te lo he dicho alguna vez, pero tienes una facilidad bastante grande para alegrarme el día sin hacer prácticamente nada jajaja."],
+["Un plan pendiente","Tenemos que hacer algún plan juntos algún día, que siempre está bien salir de la rutina y pasar un rato diferente."],
+["Una invitación ❤️","Por cierto, tengo una propuesta para ti: ¿te apetecería que algún día fuéramos a comer juntos? Creo que estaría bastante bien jajaja."],
+["Algo que pienso","Me parece curioso cómo algunas personas, sin hacer nada especial, terminan convirtiéndose en alguien con quien te encanta hablar."],
+["Un cumplido","Por si no te lo dicen mucho, eres una persona increíble y espero que nunca dejes de ser como eres."],
+["Mitad de diciembre 🎄","Ya llevamos medio calendario jajaja. Espero que te esté gustando y que al menos algún día haya conseguido sacarte una sonrisa."],
+["Un recuerdo especial 📸","Quería guardar aquí una foto o un recuerdo que me gusta especialmente. Porque hay momentos que merece la pena conservar. ❤️ [AÑADIR FOTO O RECUERDO]"],
+["Gracias por todo","Gracias por cada conversación, cada risa y cada momento. Puede que parezcan pequeñas cosas, pero yo las valoro bastante."],
+["Una casualidad","A veces conoces a alguien sin esperarlo y, poco a poco, esa persona empieza a ocupar un lugar especial en tus días."],
+["Algo sincero","No sé si te das cuenta, pero disfruto muchísimo hablando contigo. Y sinceramente, espero que sigamos teniendo muchas conversaciones más."],
+["Tu sonrisa","Espero que nunca te falten motivos para sonreír. Y si algún día puedo ser uno de ellos, pues mejor todavía jajaja."],
+["Un deseo especial","Si pudiera pedirte algo para estas Navidades, sería que sigas siendo tú misma y que te pasen muchísimas cosas buenas."],
+["Un poquito de valentía","A veces hay cosas que uno piensa y que no siempre se atreve a decir. Supongo que poco a poco hay que aprender a ser más sincero."],
+["Ya queda poquito","Qué rápido se está pasando diciembre. Me hace ilusión que hayas llegado hasta aquí y que estés descubriendo cada sorpresa."],
+["Algo que quería decirte","Me alegro bastante de haberte conocido. No sé cómo serán las cosas más adelante, pero me gusta que formes parte de mis días."],
+["Mañana ❤️","Mañana llega el último día del calendario y tengo algo que llevo un tiempo queriendo decirte. Espero que te guste y, sobre todo, que lo recibas con una sonrisa."],
+["Mi mensaje final ❤️","Bueno, pues ha llegado el último día jajaja. Quería aprovechar este pequeño calendario para decirte algo que quizá ya sospeches: me gustas. Me gusta tu forma de ser, hablar contigo y todos esos pequeños momentos que compartimos. No sé si tú sientes lo mismo y tampoco quiero que esto cambie nada entre nosotros ni que te sientas presionada. Simplemente quería ser sincero contigo y que lo supieras. Pase lo que pase, me alegro muchísimo de haberte conocido. ❤️"]
 ];
-
 
 const calendar=document.getElementById("calendar");
 const modal=document.getElementById("modal");
-
 const year=2026;
 const today=new Date();
 
-// MODO SECRETO PARA VER TODOS LOS DÍAS
 const password="NAVIDAD2026";
 const admin=prompt("Introduce la contraseña de administrador:");
-
 const previewMode=admin===password;
 
 if(previewMode){
-  document.getElementById("notice").textContent=
-  "🎄 MODO DE PRUEBA ACTIVADO 🎄";
+ document.getElementById("notice").textContent="🎄 MODO DE PRUEBA ACTIVADO 🎄";
 }
 
 surprises.forEach((item,index)=>{
-  const day=index+1;
-  const unlocked=
-    today.getFullYear()>year ||
-    (today.getFullYear()===year &&
-    today.getMonth()===11 &&
-    today.getDate()>=day);
+ const day=index+1;
+ const unlocked=
+ today.getFullYear()>year ||
+ (today.getFullYear()===year &&
+ today.getMonth()===11 &&
+ today.getDate()>=day);
 
-  const button=document.createElement("button");
-  button.className="day"+(day===24?" special":"");
-  button.disabled=!(unlocked || previewMode);
-  const canOpen=unlocked || previewMode;
+ const button=document.createElement("button");
+ button.className="day"+(day===24?" special":"");
+ const canOpen=unlocked||previewMode;
+ button.disabled=!canOpen;
 
-button.innerHTML=
-    `<span class="number">${day}</span>
-     <span>${canOpen?"✉":"🔒"}</span>
-     <small>${canOpen?"ABRIR":"CERRADO"}</small>`;
+ button.innerHTML=
+ `<span class="number">${day}</span>
+ <span>${canOpen?"✉":"🔒"}</span>
+ <small>${canOpen?"ABRIR":"CERRADO"}</small>`;
 
-  button.addEventListener("click",()=>{
-    document.getElementById("modalDay").textContent="DÍA "+day+" · DICIEMBRE";
-    document.getElementById("modalTitle").textContent=item[0];
-    document.getElementById("modalMessage").textContent=item[1];
-    modal.classList.add("show");
-  });
+ button.addEventListener("click",()=>{
+  document.getElementById("modalDay").textContent="DÍA "+day+" · DICIEMBRE";
+  document.getElementById("modalTitle").textContent=item[0];
+  document.getElementById("modalMessage").textContent=item[1];
+  modal.classList.add("show");
+ });
 
-  calendar.appendChild(button);
+ calendar.appendChild(button);
 });
 
 function closeModal(){modal.classList.remove("show")}
+
 modal.addEventListener("click",e=>{
-  if(e.target===modal)closeModal();
+ if(e.target===modal)closeModal();
 });
 document.addEventListener("keydown",e=>{
-  if(e.key==="Escape")closeModal();
+ if(e.key==="Escape")closeModal();
 });
 </script>
 </body>
